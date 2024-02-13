@@ -19,3 +19,11 @@
 ## PR Guide
 
 - [필수] Pull Request 리뷰에서 중점적으로 체크할 사항을 요약해주세요
+
+### References
+
+- [선택] 참고자료
+
+### Question
+
+- [선택] 질문사항
