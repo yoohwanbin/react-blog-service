@@ -12,12 +12,7 @@ const Create = () => {
 
   const handleClick = async () => {
     await createBlog(title, contents);
-    // console.log('button clicked');
   };
-
-  useEffect(() => {
-    // console.log(contents);
-  }, [contents]);
 
   return (
     <div className="w-[100vw] h-[100vh] flex flex-col items-center gap-[5%] justify-end">

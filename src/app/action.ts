@@ -12,7 +12,6 @@ export const getBlogs = async () => {
     return blogList.results as Array<DatabaseObjectResponse>;
   } catch (error: unknown) {
     if (error instanceof ReferenceError) {
-      // console.log(error.message);
     }
   }
 };
