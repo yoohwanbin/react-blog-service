@@ -1,10 +1,13 @@
 'use client';
-import { useEffect, useState } from 'react';
-import ReactQuill from 'react-quill';
+import { useState } from 'react';
 import 'react-quill/dist/quill.snow.css';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { createBlog } from '@/app/action';
+import dynamic from 'next/dynamic';
+const Quill = dynamic(() => import('react-quill'), {
+  ssr: false,
+});
 
 const Create = () => {
   const [contents, setContents] = useState('');
@@ -22,7 +25,7 @@ const Create = () => {
         placeholder="제목을 입력하세요."
         className="w-[650px] h-[7%] text-lg"
       />
-      <ReactQuill
+      <Quill
         theme="snow"
         modules={modules}
         formats={formats}
