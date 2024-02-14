@@ -15,12 +15,12 @@ const Create = () => {
   };
 
   return (
-    <div className="w-[100vw] h-[100vh] flex flex-col items-center gap-[5%] justify-end">
+    <div className="w-screen h-screen flex flex-col items-center gap-[5%] justify-end">
       <Input
         value={title}
         onChange={({ target }) => setTitle(target.value)}
         placeholder="제목을 입력하세요."
-        className="w-[50%] h-[7%] text-lg"
+        className="w-[650px] h-[7%] text-lg"
       />
       <ReactQuill
         theme="snow"
@@ -28,12 +28,12 @@ const Create = () => {
         formats={formats}
         value={contents}
         onChange={setContents}
-        className="h-[70%] w-[50%]"
+        className="w-[650px] h-[70%] "
       />
       <Button
         onClick={handleClick}
         variant="outline"
-        className="h-[5%] w-[50%]  hover:bg-purple-800 hover:text-gray-100"
+        className="w-[650px] h-[5%] hover:bg-purple-800 hover:text-gray-100"
       >
         Submit
       </Button>
