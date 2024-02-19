@@ -1,22 +1,8 @@
-import {
-  HydrationBoundary,
-  QueryClient,
-  dehydrate,
-} from '@tanstack/react-query';
-import { getBlogs } from './action';
-import Home from '@/components/Home';
+import Home from '@/components/Organisms/Home';
+import { getAllBlogs } from '@/utils/lib/apis/get';
 
 export default async function HomePage() {
-  const queryClient = new QueryClient();
+  const allBlogsData = await getAllBlogs();
 
-  await queryClient.prefetchQuery({
-    queryKey: ['blogs'],
-    queryFn: getBlogs,
-  });
-
-  return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
-      <Home />
-    </HydrationBoundary>
-  );
+  return <Home allBlogsData={allBlogsData} />;
 }

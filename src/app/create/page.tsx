@@ -1,5 +1,7 @@
-import Create from '@/components/Create';
+import Create from '@/components/Organisms/Create';
 
-export default async function CreatePage() {
+const CreatePage = () => {
   return <Create />;
-}
+};
+
+export default CreatePage;
