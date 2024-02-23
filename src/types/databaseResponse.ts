@@ -12,3 +12,8 @@ export type DetailPageTitleType = Extract<
   PageObjectResponse['properties'][string],
   { type: 'title' }
 >;
+
+export type CoverImgType = Extract<
+  PageObjectResponse['cover'],
+  { type: 'external' }
+>;

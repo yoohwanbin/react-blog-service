@@ -1,15 +1,8 @@
 'use client';
 
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/Atoms/ui/card';
-import { formatDate } from '@/utils/formatDate';
-import Link from 'next/link';
-import { HomeTitleType } from '@/types/databaseResponse';
+import { CoverImgType, HomeTitleType } from '@/types/databaseResponse';
 import { DatabaseObjectResponse } from '@notionhq/client/build/src/api-endpoints';
+import BlogItemCard from '@/components/Molecules/BlogItemCard';
 
 interface Props {
   allBlogsData?: Array<DatabaseObjectResponse>;
@@ -17,25 +10,19 @@ interface Props {
 
 const Home = ({ allBlogsData }: Props) => {
   return (
-    <div className="flex flex-col items-center gap-4">
+    <div className="gap-2 pt-24 pb-10 grid grid-cols-[repeat(auto-fill,minmax(400px,1fr))] justify-items-center">
       {allBlogsData?.map((blogItem) => {
-        const ItemTitle = blogItem.properties['Name'] as HomeTitleType;
+        const itemTitleObject = blogItem.properties['Name'] as HomeTitleType;
+        const thumnailImgUrlObject = blogItem.cover as CoverImgType;
+
         return (
-          <Link
-            href={`/detail/${blogItem.id}`}
-            legacyBehavior
-            passHref
+          <BlogItemCard
             key={blogItem.id}
-          >
-            <Card className="cursor-pointer w-[650px] shadow-md">
-              <CardHeader>
-                <CardTitle>{ItemTitle.title[0]['plain_text']}</CardTitle>
-                <CardDescription>
-                  {formatDate(blogItem.created_time)}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          </Link>
+            blogId={blogItem.id}
+            thumnailImgUrl={thumnailImgUrlObject?.external.url}
+            itemTitle={itemTitleObject.title[0]['plain_text']}
+            createTime={blogItem.created_time}
+          />
         );
       })}
     </div>

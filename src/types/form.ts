@@ -3,3 +3,8 @@ export interface CreateFormType {
   contents: string;
   formData?: FormData;
 }
+
+export interface InitialStateType {
+  state: string;
+  message: string;
+}

@@ -1,3 +1,5 @@
+'use server';
+
 import { notion } from '@/utils/lib/notion';
 import { isNotionClientError } from '@notionhq/client';
 import {

@@ -23,7 +23,6 @@ const QuillEditor = ({ value, setValue }: Props) => {
       const file = input.files && input.files[0];
       if (file) {
         const res = await uploadImage(file);
-        console.log(res);
 
         const imgUrl = res?.data.url;
         const editor = quillRef.current.getEditor();
@@ -67,7 +66,7 @@ const QuillEditor = ({ value, setValue }: Props) => {
       formats={formats}
       value={value}
       onChange={setValue}
-      className="w-[650px] h-[650px] mb-11"
+      className="w-[1000px] my-11 border-0 h-[600px]"
     />
   );
 };
