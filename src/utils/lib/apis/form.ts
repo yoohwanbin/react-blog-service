@@ -3,6 +3,7 @@
 import { notion } from '../notion';
 import { revalidatePath } from 'next/cache';
 import { InitialStateType } from '@/types/form';
+import { toastData } from '@/constants/toastData';
 
 export const createBlog = async (
   _preState: InitialStateType,
@@ -11,18 +12,13 @@ export const createBlog = async (
   const createTitle = formData.get('title') as string;
   const createContent = formData.get('content') as string;
   const thumbnailImgUrl = formData.get('thumbnailImgUrl') as string;
+  let fetchState: 'SUCCESS' | 'FAIL' = 'SUCCESS';
 
   if (!createTitle) {
-    return {
-      state: 'fail',
-      message: '제목을 입력해주세요!',
-    };
+    return toastData.CREATE.LACK.TITLE;
   }
   if (!thumbnailImgUrl) {
-    return {
-      state: 'fail',
-      message: '썸네일 이미지를 업로드해주세요!',
-    };
+    return toastData.CREATE.LACK.IMAGE;
   }
 
   try {
@@ -65,18 +61,12 @@ export const createBlog = async (
         },
       ],
     });
-
-    revalidatePath('/');
-    return {
-      state: 'success',
-      message: '블로그 생성했습니다!',
-    };
-  } catch (error: unknown) {
-    return {
-      state: 'fail',
-      message: '블로그 생성에 실패했습니다',
-    };
+  } catch (error) {
+    fetchState = 'FAIL';
   }
+
+  revalidatePath('/');
+  return toastData.CREATE[fetchState];
 };
 
 export const updateBlog = async (
@@ -87,6 +77,7 @@ export const updateBlog = async (
   const updateTitle = formData.get('title') as string;
   const updateContent = formData.get('content') as string;
   const thumbnailImgUrl = formData.get('thumbnailImgUrl') as string;
+  let fetchState: 'SUCCESS' | 'FAIL' = 'SUCCESS';
 
   try {
     const blockChildData = await notion.blocks.children.list({
@@ -126,16 +117,10 @@ export const updateBlog = async (
         },
       },
     });
-
-    revalidatePath(`/detail/${pageId}`);
-    return {
-      state: 'success',
-      message: '블로그 업데이트했습니다!',
-    };
   } catch (error) {
-    return {
-      state: 'fail',
-      message: '블로그 업데이트에 실패했습니다',
-    };
+    fetchState = 'FAIL';
   }
+
+  revalidatePath(`/detail/${pageId}`);
+  return toastData.UPDATE[fetchState];
 };

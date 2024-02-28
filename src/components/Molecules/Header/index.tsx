@@ -11,7 +11,7 @@ const Header = () => {
   const pathname = usePathname();
   return (
     <div className="fixed w-screen bg-white z-10">
-      <div className="flex items-center shadow-md justify-between px-16">
+      <div className="flex items-center justify-between px-16">
         <Link href="/" legacyBehavior passHref>
           <p className={'text-black font-bold m-0 cursor-pointer text-2xl'}>
             Rblog

@@ -9,7 +9,7 @@ const SubmitBtn = () => {
     return (
       <Button
         disabled
-        className="w-[1000px] h-[50px] text-xl text-black bg-white border-black border"
+        className="w-[300px] h-[50px] text-xl text-black bg-white border-black border my-4"
       >
         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
         Submitting ...
@@ -19,7 +19,7 @@ const SubmitBtn = () => {
     <Button
       type="submit"
       variant="outline"
-      className="w-[1000px] h-[50px] text-xl hover:bg-[#8168f1] hover:text-gray-100 hover:cursor-pointer"
+      className="w-[300px] h-[50px] text-xl hover:bg-[#9883f5] hover:text-gray-100 hover:cursor-pointer my-4 transition ease-in"
     >
       Submit
     </Button>

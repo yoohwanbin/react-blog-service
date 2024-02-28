@@ -1,3 +1,4 @@
+import { toastData } from '@/constants/toastData';
 import axios, { AxiosError } from 'axios';
 import { toast } from 'sonner';
 
@@ -7,7 +8,7 @@ export const uploadImage = async (file: File) => {
   formData.append('upload_preset', 'react-blog-preset');
 
   try {
-    const res = await axios.post(
+    const response = await axios.post(
       `https://api.cloudinary.com/v1_1/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload`,
       formData,
       {
@@ -17,15 +18,13 @@ export const uploadImage = async (file: File) => {
       }
     );
 
-    toast.success('업로드 되었습니다.');
-    return res;
+    toast.success(toastData.UPLOADIMG.SUCCESS);
+    return response;
   } catch (error: unknown) {
     const { response } = error as unknown as AxiosError;
 
-    if (response?.status === 400) {
-      toast.error('이미지 형식이 아닙니다.');
-    } else if (response?.status === 500) {
-      toast.error('서버에러 입니다');
+    if (response?.status === 400 || response?.status === 500) {
+      toast.error(toastData.UPLOADIMG.FAIL[response.status]);
     }
   }
 };

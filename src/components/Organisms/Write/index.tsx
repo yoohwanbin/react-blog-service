@@ -6,7 +6,6 @@ import dynamic from 'next/dynamic';
 import SubmitBtn from '@/components/Atoms/SubmitBtn';
 import { createBlog, updateBlog } from '@/utils/lib/apis/form';
 import { InputFile } from '@/components/Atoms/InputFile';
-import { formatDate } from '@/utils/formatDate';
 import { Skeleton } from '@/components/Atoms/ui/skeleton';
 import { useSearchParams } from 'next/navigation';
 import { getDetailBlog } from '@/utils/lib/apis/get';
@@ -20,15 +19,18 @@ const QuillEditor = dynamic(() => import('@/components/Atoms/QuillEditor'), {
   loading: () => <Skeleton className="w-[1000px] h-[600px] my-11" />,
 });
 
+const DateText = dynamic(() => import('@/components/Atoms/DateText'), {
+  ssr: false,
+});
+
 const Write = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [modifyImgUrl, setModifyUrl] = useState('');
   const [contents, setContents] = useState('');
   const [title, setTitle] = useState('');
-  const [isModify] = useState(searchParams.has('id'));
   const pageId = searchParams.get('id');
-  const today = formatDate();
+  const isModify = searchParams.has('id');
   const [formState, formAction] = useFormState(
     isModify ? updateBlog.bind(null, pageId ?? '') : createBlog,
     { state: 'init', message: '' }
@@ -37,7 +39,7 @@ const Write = () => {
   useEffect(() => {
     if (formState.state === 'success') {
       toast.success(formState.message);
-      isModify ? router.push(`/detail/${pageId}`) : router.push(`/`);
+      isModify ? router.replace(`/detail/${pageId}`) : router.push(`/`);
     } else if (formState.state === 'fail') {
       toast.error(formState.message);
     }
@@ -56,8 +58,14 @@ const Write = () => {
       setContents(detailPageData?.blockData?.parent ?? '');
     };
 
-    if (isModify) getModifyData();
-  }, []);
+    if (isModify) {
+      getModifyData();
+    } else {
+      setModifyUrl('');
+      setTitle('');
+      setContents('');
+    }
+  }, [pageId]);
 
   return (
     <form action={formAction} className="blog-create-form">
@@ -68,7 +76,7 @@ const Write = () => {
         placeholder="제목을 입력하세요."
         className="blog-create-title"
       />
-      <p>{today}</p>
+      <DateText />
       <InputFile modifyImgUrl={modifyImgUrl} />
       <input type="hidden" value={contents} name="content" />
       <QuillEditor value={contents} setValue={setContents} />

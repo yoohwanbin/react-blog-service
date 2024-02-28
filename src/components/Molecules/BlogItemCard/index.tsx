@@ -1,4 +1,3 @@
-import { formatDate } from '@/utils/formatDate';
 import Image from 'next/legacy/image';
 import Link from 'next/link';
 import {
@@ -7,19 +6,24 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/Atoms/ui/card';
+import dynamic from 'next/dynamic';
+
+const DateText = dynamic(() => import('@/components/Atoms/DateText'), {
+  ssr: false,
+});
 
 interface Props {
   blogId: string;
   thumnailImgUrl?: string;
   itemTitle: string;
-  createTime: string;
+  lastEditedTime: string;
 }
 
 const BlogItemCard = ({
   blogId,
   thumnailImgUrl,
   itemTitle,
-  createTime,
+  lastEditedTime,
 }: Props) => {
   return (
     <>
@@ -31,15 +35,19 @@ const BlogItemCard = ({
               width={400}
               height={266}
               alt="previewImg"
-              className="object-cover"
+              className="object-cover rounded-t-lg"
               priority
             />
           ) : (
             <div className="w-[400px] h-[266px]" />
           )}
           <CardHeader>
-            <CardTitle>{itemTitle}</CardTitle>
-            <CardDescription>{formatDate(createTime)}</CardDescription>
+            <CardTitle className="text-ellipsis overflow-hidden whitespace-nowrap">
+              {itemTitle}
+            </CardTitle>
+            <CardDescription>
+              <DateText customDate={lastEditedTime} />
+            </CardDescription>
           </CardHeader>
         </Card>
       </Link>
