@@ -40,7 +40,7 @@ const Write = () => {
     if (formState.state === 'success') {
       toast.success(formState.message);
       isModify ? router.replace(`/detail/${pageId}`) : router.push(`/`);
-    } else if (formState.state === 'fail') {
+    } else if (formState.state === 'error') {
       toast.error(formState.message);
     }
   }, [formState]);

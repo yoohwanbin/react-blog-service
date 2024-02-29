@@ -12,7 +12,7 @@ export const createBlog = async (
   const createTitle = formData.get('title') as string;
   const createContent = formData.get('content') as string;
   const thumbnailImgUrl = formData.get('thumbnailImgUrl') as string;
-  let fetchState: 'SUCCESS' | 'FAIL' = 'SUCCESS';
+  let fetchState: 'SUCCESS' | 'ERROR' = 'SUCCESS';
 
   if (!createTitle) {
     return toastData.CREATE.LACK.TITLE;
@@ -62,7 +62,7 @@ export const createBlog = async (
       ],
     });
   } catch (error) {
-    fetchState = 'FAIL';
+    fetchState = 'ERROR';
   }
 
   revalidatePath('/');
@@ -77,7 +77,7 @@ export const updateBlog = async (
   const updateTitle = formData.get('title') as string;
   const updateContent = formData.get('content') as string;
   const thumbnailImgUrl = formData.get('thumbnailImgUrl') as string;
-  let fetchState: 'SUCCESS' | 'FAIL' = 'SUCCESS';
+  let fetchState: 'SUCCESS' | 'ERROR' = 'SUCCESS';
 
   try {
     const blockChildData = await notion.blocks.children.list({
@@ -118,7 +118,7 @@ export const updateBlog = async (
       },
     });
   } catch (error) {
-    fetchState = 'FAIL';
+    fetchState = 'ERROR';
   }
 
   revalidatePath(`/detail/${pageId}`);

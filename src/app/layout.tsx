@@ -23,7 +23,11 @@ export default function RootLayout({
         <Providers>
           <Header />
           {children}
-          <Toaster position="top-center" richColors />
+          <Toaster
+            position="top-center"
+            richColors
+            toastOptions={{ duration: 1700 }}
+          />
         </Providers>
       </body>
     </html>

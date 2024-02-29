@@ -24,7 +24,7 @@ export const uploadImage = async (file: File) => {
     const { response } = error as unknown as AxiosError;
 
     if (response?.status === 400 || response?.status === 500) {
-      toast.error(toastData.UPLOADIMG.FAIL[response.status]);
+      toast.error(toastData.UPLOADIMG.ERROR[response.status]);
     }
   }
 };
